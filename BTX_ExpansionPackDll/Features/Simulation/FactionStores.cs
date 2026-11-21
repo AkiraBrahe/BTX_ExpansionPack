@@ -22,44 +22,39 @@ namespace BTX_ExpansionPack.Features.Simulation
             { "starsystemdef_Cahokia", ("Davion", false) },
             { "starsystemdef_Carver(Liberty3063+)", ("Liao", true) },
             { "starsystemdef_Dieron", ("Kurita", false) },
-            { "starsystemdef_Inarcs", ("Steiner", true) },     // Vehicle-only until 3056
+            { "starsystemdef_Inarcs", ("Steiner", true) }, // Vehicle-only until 3055
             { "starsystemdef_Indicass", ("Liao", true) },
             { "starsystemdef_Irece", ("Kurita", false) },
             { "starsystemdef_Johnsondale", ("Davion", true) },
             { "starsystemdef_Kirklin", ("Davion", true) },
             { "starsystemdef_Layover", ("Davion", true) },
             { "starsystemdef_Loyalty", ("Marik", true) },
-            { "starsystemdef_Menke", ("Liao", true) },         // Vehicle-only until 3057
             { "starsystemdef_Mitchella", ("Outworld", true) },
-            { "starsystemdef_Northwind", ("Davion", false) },
             { "starsystemdef_Panpour", ("Davion", false) },
             { "starsystemdef_Proserpina", ("Kurita", true) },
             { "starsystemdef_Richvale", ("Steiner", true) },
             { "starsystemdef_Salem", ("Davion", true) },
             { "starsystemdef_Sevon", ("Outworld", false) },
-            { "starsystemdef_Skye", ("Steiner", false) },
+            { "starsystemdef_Skye", ("Steiner", true) },
             { "starsystemdef_SonHoa", ("Steiner", false) },
             { "starsystemdef_Sterope(NewTaurus)", ("TaurianConcordat", true) },
-            { "starsystemdef_TauCeti(NewEarth2116+)", ("Steiner", true) },
+            { "starsystemdef_TauCeti(NewEarth2116+)", ("Steiner", true) }, // Vehicle-only until 3058
             { "starsystemdef_Togura", ("Kurita", false) },
-            { "starsystemdef_Vega", ("Kurita", false) }
         };
 
-        internal static readonly Dictionary<string, List<string>> MechOnlyStoresByDate = new()
+        internal static readonly Dictionary<string, (int? VehicleIntro, int? MechIntro)> FactionStoreScheduleBySystem = new()
         {
-            { "3056-01-01T00:00:00", [ "starsystemdef_Inarcs" ] },
-            { "3057-01-01T00:00:00", [ "starsystemdef_Menke" ] }
-        };
-
-        internal static readonly Dictionary<string, List<string>> VehicleOnlyStoresByDate = new()
-        {
-            { "3032-01-01T00:00:00", [ "starsystemdef_Betelgeuse" ] },
-            { "3036-01-01T00:00:00", [ "starsystemdef_Spittal" ] },
-            { "3042-01-01T00:00:00", [ "starsystemdef_Alphard(MH)" ] },
-            { "3050-01-01T00:00:00", [ "starsystemdef_Orestes" ] },
-            { "3052-01-01T00:00:00", [ "starsystemdef_Ruchbah" ] },
-            { "3064-01-01T00:00:00", [ "starsystemdef_Bristol", "starsystemdef_Fronc"] },
-            { "3068-01-01T00:00:00", [ "starsystemdef_Arcturus", "starsystemdef_Irece", "starsystemdef_Melissia" ] }
+            { "starsystemdef_Inarcs", (3025, 3055) },
+            { "starsystemdef_TauCeti(NewEarth2116+)", (3025, 3058) },
+            { "starsystemdef_Menke", (3031, 3066) },
+            { "starsystemdef_Betelgeuse", (3032, 3050) },
+            { "starsystemdef_Spittal", (3036, null) },
+            { "starsystemdef_Alphard(MH)", (3042, 3064) },
+            { "starsystemdef_Orestes", (3050, 3067) },
+            { "starsystemdef_Ruchbah", (3052, null) },
+            { "starsystemdef_Bristol", (3064, null) },
+            { "starsystemdef_Irece", (3068, 3025) },
+            { "starsystemdef_Melissia", (3068, null) },
         };
 
         #endregion
@@ -97,7 +92,7 @@ namespace BTX_ExpansionPack.Features.Simulation
                         systemDef.FactionShopItems.RemoveAll(itemId =>
                         {
                             bool missing = !__instance.DataManager.Exists(BattleTechResourceType.ItemCollectionDef, itemId);
-                            if (missing) Main.Logger.LogWarning($"Missing FactionShopItem collection for {systemDef.Description.Id}: {itemId}");
+                            if (missing) Main.Logger.LogError($"Missing FactionShopItem collection for {systemDef.Description.Id}: {itemId}");
                             return missing;
                         });
                     }

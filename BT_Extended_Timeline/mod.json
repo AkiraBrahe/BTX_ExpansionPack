@@ -210,6 +210,7 @@
 
     "FactionShopCreation": {
       "3031-01-01T00:00:00": {
+        "starsystemdef_Menke": "Liao",
         "starsystemdef_Outreach": "WolfsDragoons",
         "starsystemdef_Talitha": "Tikonov"
       },
@@ -247,6 +248,7 @@
         "starsystemdef_Kendall": "Marik",
         "starsystemdef_Shimonita": "Kurita",
         "starsystemdef_Styk": "Davion",
+        "starsystemdef_Vega": "Kurita",
         "starsystemdef_Victoria": "Liao"
       },
       "3050-01-01T00:00:00": {
@@ -261,6 +263,7 @@
         "starsystemdef_TokDo": "Kurita"
       },
       "3052-01-01T00:00:00": {
+        "starsystemdef_Northwind": "Davion",
         "starsystemdef_Ruchbah": "Davion",
         "starsystemdef_Talcott": "Davion"
       },

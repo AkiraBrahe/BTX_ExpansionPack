@@ -278,12 +278,12 @@ namespace BTX_ExpansionPack
 
         internal static void SetupFactionStores()
         {
-            var factionShops = BEXTimeline.Core.Settings.FactionShopCreation;
+            var factionStores = BEXTimeline.Core.Settings.FactionShopCreation;
 
             // Add starting faction stores
             var startDate = new DateTime(3025, 1, 1);
-            if (!factionShops.ContainsKey(startDate))
-                factionShops[startDate] = [];
+            if (!factionStores.ContainsKey(startDate))
+                factionStores[startDate] = [];
 
             int count = 0;
 
@@ -292,37 +292,51 @@ namespace BTX_ExpansionPack
                 // Filter based on vehicle availability
                 if (HasPlayableVehicles || !entry.Value.VehicleOnly)
                 {
-                    factionShops[startDate][entry.Key] = entry.Value.Faction;
+                    factionStores[startDate][entry.Key] = entry.Value.Faction;
                     count++;
                 }
             }
 
             if (!HasPlayableVehicles)
             {
-                // Add mech-only faction stores (when they become available without vehicles)
-                foreach (var entry in FactionStores.MechOnlyStoresByDate)
+                foreach (var entry in FactionStores.FactionStoreScheduleBySystem)
                 {
-                    if (DateTime.TryParse(entry.Key, out var date))
-                    {
-                        if (!factionShops.ContainsKey(date))
-                            factionShops[date] = [];
+                    string systemId = entry.Key;
+                    var (vehicleIntro, mechIntro) = entry.Value;
+                    string faction = null;
 
-                        foreach (string systemId in entry.Value)
+                    // Remove vehicle-only faction stores
+                    if (vehicleIntro.HasValue)
+                    {
+                        var vehicleIntroDate = new DateTime(vehicleIntro.Value, 1, 1);
+                        if (factionStores.TryGetValue(vehicleIntroDate, out var vehicleStore)
+                            && vehicleStore.TryGetValue(systemId, out string vehicleFaction))
                         {
-                            factionShops[date][systemId] = FactionStores.StartingFactionStores[systemId].Faction;
+                            faction = vehicleFaction;
+                            vehicleStore.Remove(systemId);
                         }
                     }
-                }
 
-                // Remove vehicle-only faction stores
-                foreach (var entry in FactionStores.VehicleOnlyStoresByDate)
-                {
-                    if (DateTime.TryParse(entry.Key, out var date) && factionShops.ContainsKey(date))
+                    if (faction == null
+                        && FactionStores.StartingFactionStores.TryGetValue(systemId, out var startingStore))
                     {
-                        foreach (string systemId in entry.Value)
+                        faction = startingStore.Faction;
+                    }
+
+                    // Add mixed faction stores once they start selling mechs
+                    if (mechIntro.HasValue)
+                    {
+                        if (faction == null)
                         {
-                            factionShops[date].Remove(systemId);
+                            Logger.LogWarning($"[FactionStores] Could not determine faction for {systemId}; mech-era store was not added.");
+                            continue;
                         }
+
+                        var mechIntroDate = new DateTime(mechIntro.Value, 1, 1);
+                        if (!factionStores.ContainsKey(mechIntroDate))
+                            factionStores[mechIntroDate] = [];
+
+                        factionStores[mechIntroDate][systemId] = faction;
                     }
                 }
             }
