@@ -1,4 +1,7 @@
 itemCollection_factory_Fronc,,,
+mechdef_clint_CLNT-2-3L,Mech,0,1
+mechdef_clint_CLNT-2-3T,Mech,0,1
+mechdef_hunchback_HBK-5H,Mech,0,1
 vehicledef_HETZER,Mech,0,1
 vehicledef_HETZER_AC10,Mech,0,1
 vehicledef_HETZER_LASER,Mech,0,1

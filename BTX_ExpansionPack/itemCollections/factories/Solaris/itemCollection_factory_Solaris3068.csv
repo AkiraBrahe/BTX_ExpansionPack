@@ -1,5 +1,6 @@
 itemCollection_factory_Solaris3068,,,
 mechdef_jackal_JA-KL-55,Mech,0,1
+mechdef_mantis_MTS-L,Mech,0,1
 mechdef_mantis_MTS-S,Mech,1,1
 mechdef_mantis_MTS-T,Mech,1,1
 mechdef_mantis_MTS-T2,Mech,1,1
@@ -18,6 +19,7 @@ mechdef_maelstrom_MTR-6K,Mech,0,1
 mechdef_juggernaut_JG-R9T1,Mech,0,1
 mechdef_juggernaut_JG-R9T2,Mech,0,1
 mechdef_juggernaut_JG-R9T3,Mech,0,1
+mechdef_nightstar_NSR-7J,Mech,0,1
 mechdef_nightstar_NSR-9FC,Mech,0,1
 mechdef_nightstar_NSR-9SS,Mech,0,1
 mechdef_greatturtle_GTR-1,Mech,1,1

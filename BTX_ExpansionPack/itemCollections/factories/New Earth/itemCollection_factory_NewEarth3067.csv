@@ -1,4 +1,5 @@
 itemCollection_factory_NewEarth3067,,,
+mechdef_excalibur_EXC-C1,Mech,0,1
 vehicledef_KARNOV_AC,Mech,0,1
 vehicledef_KARNOV_ARTILLERY,Mech,0,1
 vehicledef_KARNOV_BA,Mech,0,1
@@ -12,7 +13,6 @@ vehicledef_DRILLSON_SRM,Mech,0,1
 vehicledef_DRILLSON_STREAK,Mech,0,1
 vehicledef_VEDETTE,Mech,0,1
 vehicledef_VEDETTE_AC10,Mech,0,1
-vehicledef_VEDETTE_AC2,Mech,0,1
 vehicledef_VEDETTE_NETC,Mech,0,1
 vehicledef_VEDETTE_RAC,Mech,0,1
 vehicledef_MANTICORE,Mech,0,1

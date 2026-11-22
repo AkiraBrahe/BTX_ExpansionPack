@@ -1,4 +1,5 @@
 itemCollection_factory_Betelgeuse3055,,,
+mechdef_urbanmech_UM-R63,Mech,0,1
 vehicledef_SCORPION,Mech,0,1
 vehicledef_SCORPION_ARMOR,Mech,0,1
 vehicledef_SCORPION_LRM,Mech,0,1
@@ -7,6 +8,7 @@ vehicledef_SCORPION_SRM,Mech,0,1
 vehicledef_ZHUKOV,Mech,0,1
 vehicledef_DEMOLISHER,Mech,0,1
 vehicledef_DEMOLISHER_GAUSS,Mech,0,1
+vehicledef_DEMOLISHER_LBX,Mech,0,1
 vehicledef_DEMOLISHER_MG,Mech,0,1
 vehicledef_SCHREK,Mech,0,1
 vehicledef_SCHREK_AC,Mech,0,1

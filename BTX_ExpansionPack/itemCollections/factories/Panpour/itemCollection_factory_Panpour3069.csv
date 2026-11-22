@@ -8,12 +8,14 @@ mechdef_centurion_CN9-D3,Mech,0,1
 mechdef_centurion_CN9-D3D,Mech,0,1
 mechdef_centurion_CN9-D4D,Mech,0,1
 mechdef_centurion_CN9-D5,Mech,0,1
+mechdef_centurion_CN9-Da,Mech,0,1
+mechdef_grasshopper_GHR-5H,Mech,0,1
 mechdef_grasshopper_GHR-6K,Mech,0,1
 vehicledef_MYRMIDON,Mech,0,1
 vehicledef_CONDOR,Mech,0,1
 vehicledef_CONDOR_DAVION,Mech,0,1
 vehicledef_CONDOR_FLAMER,Mech,0,1
-vehicledef_MANTICORE,Mech,0,1
+vehicledef_CONDOR_LASER,Mech,0,1
 vehicledef_MANTICORE_RAC,Mech,0,1
 vehicledef_TYPHOON,Mech,0,1
 vehicledef_TYPHOON_LBX,Mech,0,1
