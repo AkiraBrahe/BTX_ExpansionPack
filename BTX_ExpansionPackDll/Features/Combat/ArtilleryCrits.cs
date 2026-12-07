@@ -19,7 +19,6 @@ namespace BTX_ExpansionPack.Features.Combat
     /// </remarks>
     internal class ArtilleryCrits
     {
-
         /// <summary>
         /// Modifies the AoE spread locations for artillery strikes to include a chance for concentrated damage on a single location.
         /// </summary>
@@ -31,7 +30,7 @@ namespace BTX_ExpansionPack.Features.Combat
             {
                 var matcher = new CodeMatcher(instructions);
 
-                object distance = matcher.MatchForward(false, new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(Vector3), nameof(Vector3.Distance)))).Advance(1).Operand;
+                object distance = matcher.MatchForward(false, new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(Vector3), nameof(Vector3.Distance), [typeof(Vector3), typeof(Vector3)]))).Advance(1).Operand;
                 object distanceToTarget = matcher.MatchForward(false, new CodeMatch(OpCodes.Ldloc_S, distance), new CodeMatch(OpCodes.Stloc_S)).Advance(1).Operand;
                 object reachableLocations = matcher.MatchForward(false, new CodeMatch(OpCodes.Newobj, AccessTools.Constructor(typeof(HashSet<int>))), new CodeMatch(OpCodes.Stloc_S)).Advance(1).Operand;
 
