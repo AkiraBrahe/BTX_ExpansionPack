@@ -495,6 +495,14 @@ namespace BTX_ExpansionPack.Core
 
         extension(Weapon weapon)
         {
+            #region Self-Knockdown Weapons
+
+            public bool IsSelfKnockdownWeapon() => !string.IsNullOrEmpty(weapon.defId) &&
+                (weapon.defId.StartsWith("Weapon_Artillery", StringComparison.Ordinal) ||
+                 weapon.defId.StartsWith("Weapon_Gauss", StringComparison.Ordinal));
+
+            #endregion
+
             #region Artillery
 
             /// <summary>
