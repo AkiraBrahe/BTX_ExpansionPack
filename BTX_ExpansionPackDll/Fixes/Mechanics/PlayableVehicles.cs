@@ -1,11 +1,17 @@
 using BattleTech;
 using CustAmmoCategories;
 using Extended_CE.Functionality;
+using System.Reflection;
 
 namespace BTX_ExpansionPack.Fixes.Mechanics
 {
     internal class PlayableVehicles
     {
+        // /// <summary>
+        // /// Registers new custom fields that display the vehicle information.
+        // /// </summary>
+        // public static void Register() => CustomComponents.Registry.RegisterSimpleCustomComponents(Assembly.GetExecutingAssembly());
+
         /// <summary>
         /// Fixes turreted vehicles and VTOLs having incorrect max armor.
         /// </summary>

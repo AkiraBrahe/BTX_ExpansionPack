@@ -5,6 +5,7 @@ using BattleTech.UI;
 using BattleTech.UI.Tooltips;
 using BTX_ExpansionPack.Features.Refit;
 using BTX_ExpansionPack.Features.Simulation;
+using BTX_ExpansionPack.Fixes.Mechanics;
 using HBS.Logging;
 using Newtonsoft.Json;
 using System;
@@ -100,6 +101,7 @@ namespace BTX_ExpansionPack
 
         internal static void RegisterModComponents()
         {
+            // PlayableVehicles.Register();
             ComponentUpgrader.Register();
             MovableBlockers.Register();
 

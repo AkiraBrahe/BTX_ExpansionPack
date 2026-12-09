@@ -181,9 +181,9 @@ namespace BTX_ExpansionPack.Features.Simulation
                         SetupFactionTooltip(targetText, targetId);
                         siblingOffset++;
                     }
-                    else if (targetText != null)
+                    else
                     {
-                        targetText.gameObject.SetActive(false);
+                        targetText?.gameObject.SetActive(false);
                     }
 
                     if (isThreeWayBattle)
@@ -213,14 +213,14 @@ namespace BTX_ExpansionPack.Features.Simulation
                             SetupFactionTooltip(hostileText, secondaryFactionId);
                             siblingOffset++;
                         }
-                        else if (hostileText != null)
+                        else
                         {
-                            hostileText.gameObject.SetActive(false);
+                            hostileText?.gameObject.SetActive(false);
                         }
                     }
-                    else if (hostileText != null)
+                    else
                     {
-                        hostileText.gameObject.SetActive(false);
+                        hostileText?.gameObject.SetActive(false);
                     }
 
                     var minimap = parentObject.FindComponent<Image>("img_minimap_back");
@@ -234,8 +234,8 @@ namespace BTX_ExpansionPack.Features.Simulation
                 }
                 else
                 {
-                    if (targetText != null) targetText.gameObject.SetActive(false);
-                    if (hostileText != null) hostileText.gameObject.SetActive(false);
+                    targetText?.gameObject.SetActive(false);
+                    hostileText?.gameObject.SetActive(false);
                 }
 
                 if (Main.Settings.UI.ContractIntel.IntelShowVariant)
@@ -253,14 +253,14 @@ namespace BTX_ExpansionPack.Features.Simulation
                         SetupTextTooltip(variantText, variantData.Description);
                         // siblingOffset++;
                     }
-                    else if (variantText != null)
+                    else
                     {
-                        variantText.gameObject.SetActive(false);
+                        variantText?.gameObject.SetActive(false);
                     }
                 }
-                else if (variantText != null)
+                else
                 {
-                    variantText.gameObject.SetActive(false);
+                    variantText?.gameObject.SetActive(false);
                 }
             }
 
@@ -273,7 +273,7 @@ namespace BTX_ExpansionPack.Features.Simulation
                         return t;
                     }
                 }
-                return default(T);
+                return default;
             }
 
             private static string GetThreeWayBattleSecondaryFaction(Contract contract)
