@@ -232,7 +232,7 @@ namespace BTX_ExpansionPack.Fixes.UI
             lines.Sort();
             text = string.Join("\n", lines);
 
-            string color = Main.Settings.UI.MechTooltips.UseDefaultColors ? defaultColor : overrideColor;
+            string color = Main.Settings.UI.MechTooltips.UsePastelColors ? overrideColor : defaultColor;
             return $"<color={color}>{text}</color>";
         }
 
@@ -407,7 +407,7 @@ namespace BTX_ExpansionPack.Fixes.UI
         public static class SaveManager_Constructor
         {
             [HarmonyPrepare]
-            public static bool Prepare() => Main.HasPlayableVehicles && Main.Settings.Gameplay.EnableVehiclePartialRefit;
+            public static bool Prepare() => Main.HasPlayableVehicles && Main.Settings.Vehicle.EnablePartialVehicleRefits;
 
             [HarmonyPostfix]
             public static void Postfix()
@@ -841,7 +841,7 @@ namespace BTX_ExpansionPack.Fixes.UI
                         __instance.Description.Name = $"{prefix}{box.Name} Ammo"; // e.g. "Armor-Piercing AC/5 Ammo"
                     }
 
-                    if (__instance.Description.UIName != string.Empty && Main.Settings.UI.Battle.ShowFullAmmoVariantNames)
+                    if (__instance.Description.UIName != string.Empty && !Main.Settings.UI.Battle.ShortenSpecialAmmoNames)
                         __instance.Description.UIName = $"{box.Variant}"; // e.g. "Armor-Piercing" instead of "AP"
                 }
             }

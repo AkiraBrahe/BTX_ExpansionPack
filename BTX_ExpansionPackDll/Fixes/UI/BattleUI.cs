@@ -20,13 +20,14 @@ namespace BTX_ExpansionPack.Fixes.UI
         [HarmonyPatch(typeof(CustomMech_GetActorInfoFromVisLevel), "Get")]
         public static class GetActorInfoFromVisLevel_Get
         {
-            [HarmonyPrepare]
-            public static bool Prepare() => Main.Settings.UI.Battle.UseShortenedVehicleNames;
-
             [HarmonyPostfix]
             public static void Postfix(AbstractActor a, ref string __result)
             {
-                __result = a.UnitName ?? __result;
+                if (Main.Settings.UI.Battle.ShortenVehicleNames)
+                {
+                    // Strip vehicle names to just the model name
+                    __result = a.UnitName ?? __result;
+                }
 
                 if (__result.EndsWith(")"))
                 {
@@ -34,7 +35,7 @@ namespace BTX_ExpansionPack.Fixes.UI
                     return;
                 }
 
-                if (Main.Settings.UI.Battle.ShowStandardVehicleVariant)
+                if (Main.Settings.UI.Battle.ShowStandardVehicleTag)
                 {
                     // Special case: Unique named vehicle
                     if (__result.EndsWith("”"))

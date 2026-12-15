@@ -15,29 +15,31 @@
   
   "Settings": {
     "Gameplay": {
-      "EnableVehiclePartialRefit": true,
-      "AllowVehiclesInMechDuels": false,
-      "OverrideDHSEngineCooling": true,
+      "UseCustomDHSEngineCooling": true,
         "DHSEngineCoolingMultiplier": 1.5,
       "RemoveNonStandardAmmoBins": false,
-      "GaussDealThroughArmorCrits": true
+      "EnableThroughArmorCritsForGaussWeapons": true
     },
     "Performance": {
-      "DestroyBuildingsInUrbanBattles": true,
+      "PreDestroyBuildingsOnUrbanMaps": true,
       "DisableCACDebugLogging ": true
+    },
+    "Vehicle": {
+      "EnablePartialVehicleRefits": true,
+      "AllowVehiclesInDuelContracts": false
     },
     "UI": {
       "Battle": {
-        "UseShortenedVehicleNames": true,
-        "ShowStandardVehicleVariant": true,
-        "ShowFullAmmoVariantNames": false
+        "ShortenVehicleNames": true,
+        "ShowStandardVehicleTag": true,
+        "ShortenSpecialAmmoNames": false
       },
       "ContractIntel": {
-        "IntelShowTarget": true,
-        "IntelShowVariant": true
+        "ShowTargetFaction": true,
+        "ShowComStarVariant": true
       },
       "MechTooltips": {
-        "UseDefaultColors": false
+        "UsePastelColors": true
       }
     }
   },

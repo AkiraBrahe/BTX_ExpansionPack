@@ -5,7 +5,6 @@ using BattleTech.UI;
 using BattleTech.UI.Tooltips;
 using BTX_ExpansionPack.Features.Refit;
 using BTX_ExpansionPack.Features.Simulation;
-using BTX_ExpansionPack.Fixes.Mechanics;
 using HBS.Logging;
 using Newtonsoft.Json;
 using System;
@@ -177,8 +176,8 @@ namespace BTX_ExpansionPack
             Quirks.MechQuirks.modSettings.ExtremeToHit = 2;
             Quirks.MechQuirks.modSettings.ExtremeInitiative = -1;
 
-            // Override DHS engine cooling
-            Extended_CE.Core.Settings.DHSEngineCooling = HasAdvancedMechLab ? 60 : Settings.Gameplay.OverrideDHSEngineCooling
+            // Use custom DHS engine cooling
+            Extended_CE.Core.Settings.DHSEngineCooling = HasAdvancedMechLab ? 60 : Settings.Gameplay.UseCustomDHSEngineCooling
                 ? (int)Math.Round(30 * Settings.Gameplay.DHSEngineCoolingMultiplier)
                 : Extended_CE.Core.Settings.DHSEngineCooling;
 

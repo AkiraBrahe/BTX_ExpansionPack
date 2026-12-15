@@ -5,6 +5,7 @@ namespace BTX_ExpansionPack
         public ModDebugSettings Debug { get; set; } = new ModDebugSettings();
         public GameplaySettings Gameplay { get; set; } = new GameplaySettings();
         public PerformanceSettings Performance { get; set; } = new PerformanceSettings();
+        public VehicleSettings Vehicle { get; set; } = new VehicleSettings();
         public UISettings UI { get; set; } = new UISettings();
     }
     public class ModDebugSettings
@@ -15,18 +16,22 @@ namespace BTX_ExpansionPack
 
     public class GameplaySettings
     {
-        public bool EnableVehiclePartialRefit { get; set; } = true;
-        public bool AllowVehiclesInMechDuels { get; set; } = false;
-        public bool OverrideDHSEngineCooling { get; set; } = true;
+        public bool UseCustomDHSEngineCooling { get; set; } = true;
         public double DHSEngineCoolingMultiplier { get; set; } = 1.5;
         public bool RemoveNonStandardAmmoBins { get; set; } = false;
-        public bool GaussDealThroughArmorCrits { get; set; } = true;
+        public bool EnableThroughArmorCritsForGaussWeapons { get; set; } = true;
     }
 
     public class PerformanceSettings
     {
-        public bool DestroyBuildingsInUrbanBattles { get; set; } = true;
+        public bool PreDestroyBuildingsOnUrbanMaps { get; set; } = true;
         public bool DisableCACDebugLogging { get; set; } = true;
+    }
+
+    public class VehicleSettings
+    {
+        public bool EnablePartialVehicleRefits { get; set; } = true;
+        public bool AllowVehiclesInDuelContracts { get; set; } = false;
     }
 
     public class UISettings
@@ -38,19 +43,19 @@ namespace BTX_ExpansionPack
 
     public class BattleSettings
     {
-        public bool UseShortenedVehicleNames { get; set; } = true;
-        public bool ShowStandardVehicleVariant { get; set; } = true;
-        public bool ShowFullAmmoVariantNames { get; set; } = true;
+        public bool ShortenVehicleNames { get; set; } = true;
+        public bool ShowStandardVehicleTag { get; set; } = true;
+        public bool ShortenSpecialAmmoNames { get; set; } = true;
     }
 
     public class IntelSettings
     {
-        public bool IntelShowTarget { get; set; } = true;
-        public bool IntelShowVariant { get; set; } = true;
+        public bool ShowTargetFaction { get; set; } = true;
+        public bool ShowComStarVariant { get; set; } = true;
     }
 
     public class MechTooltipSettings
     {
-        public bool UseDefaultColors { get; set; } = false;
+        public bool UsePastelColors { get; set; } = true;
     }
 }

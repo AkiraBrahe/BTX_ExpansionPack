@@ -156,7 +156,7 @@ namespace BTX_ExpansionPack.Features.Simulation
 
                 int siblingOffset = 1;
 
-                if (Main.Settings.UI.ContractIntel.IntelShowTarget)
+                if (Main.Settings.UI.ContractIntel.ShowTargetFaction)
                 {
                     bool isThreeWayBattle = contract.Override.contractTypeID == "ThreeWayBattle";
 
@@ -238,7 +238,7 @@ namespace BTX_ExpansionPack.Features.Simulation
                     hostileText?.gameObject.SetActive(false);
                 }
 
-                if (Main.Settings.UI.ContractIntel.IntelShowVariant)
+                if (Main.Settings.UI.ContractIntel.ShowComStarVariant)
                 {
                     if (!string.IsNullOrEmpty(contract.Override.ID) && VariantDescriptions.TryGetValue(contract.Override.ID, out var variantData))
                     {

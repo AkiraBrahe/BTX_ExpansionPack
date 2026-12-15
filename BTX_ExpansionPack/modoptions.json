@@ -1,0 +1,148 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "ignore": [
+    "Debug"
+  ],
+  "options": [
+    {
+      "key": "Gameplay.UseCustomDHSEngineCooling",
+      "label": "Use Custom DHS Engine Cooling",
+      "tooltip": "When enabled, set Double Heat Sink engine cooling bonus using the multiplier below.",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Gameplay.DHSEngineCoolingMultiplier",
+      "label": "DHS Engine Cooling Multiplier",
+      "tooltip": "Bonus multiplier applied to Double Heat Sink engines.\n<i>Note: 1.5 = 50% more cooling, 2.0 = 100% more cooling, etc.</i>",
+      "section": "Gameplay",
+      "type": "float",
+      "default": 1.5,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Gameplay.RemoveNonStandardAmmoBins",
+      "label": "Remove Non-Standard Ammo Bins",
+      "tooltip": "Prevent double- and triple-capacity ammo bins from appearing in shops.",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Gameplay.EnableThroughArmorCritsForGaussWeapons",
+      "label": "Enable Through-Armor Crits for Gauss Weapons",
+      "tooltip": "Allow Gauss-family weapons to deal through-armor criticals.",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Performance.PreDestroyBuildingsOnUrbanMaps",
+      "label": "Pre-Destroy Buildings on Urban Maps",
+      "tooltip": "At contract start, destroy some buildings on urban maps to improve performance.\n<i>Note: The amount varies by contract type and difficulty.</i>",
+      "section": "Performance",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Performance.DisableCACDebugLogging",
+      "label": "Disable CAC Debug Logging",
+      "tooltip": "Disable debug logging from the CAC mod suite to improve performance in battle.",
+      "section": "Performance",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Vehicle.EnablePartialVehicleRefits",
+      "label": "Enable Partial Vehicle Refits",
+      "tooltip": "Allow partial vehicle refits in the Mech Bay.",
+      "section": "Vehicle-Specific",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Vehicle.AllowVehiclesInDuelContracts",
+      "label": "Allow Vehicles in Duel Contracts",
+      "tooltip": "Allow vehicles in arena-style contracts (Battle Royale and Duel).",
+      "section": "Vehicle-Specific",
+      "type": "bool",
+      "default": false,
+      "applyMode": "live",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.Gameplay.AllowVehiclesInDuelContracts"
+    },
+    {
+      "key": "UI.Battle.ShortenVehicleNames",
+      "label": "Shorten Vehicle Names",
+      "tooltip": "Show the vehicle's model name instead of its full name in combat. Vehicle type remains available in target info.\n<i>Example: 'Behemoth Heavy Tank' becomes 'Behemoth'.</i>",
+      "section": "UI / Battle",
+      "type": "bool",
+      "default": true,
+      "applyMode": "live",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.Battle.ShortenVehicleNames"
+    },
+    {
+      "key": "UI.Battle.ShowStandardVehicleTag",
+      "label": "Show Standard Vehicle Tag",
+      "tooltip": "Add a standard tag to applicable vehicle nameplates in combat.\n<i>Example: 'Behemoth (Standard)'</i>",
+      "section": "UI / Battle",
+      "type": "bool",
+      "default": true,
+      "applyMode": "live",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.Battle.ShowStandardVehicleTag"
+    },
+    {
+      "key": "UI.Battle.ShortenSpecialAmmoNames",
+      "label": "Shorten Special Ammo Names",
+      "tooltip": "Show abbreviations for special ammo variants in the combat HUD.\n<i>Example: 'Armor-Piercing' becomes 'AP'.</i>",
+      "section": "UI / Battle",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "UI.ContractIntel.ShowTargetFaction",
+      "label": "Show Target Faction",
+      "tooltip": "Display the target faction in the contract description panel.\n<i>Note: Three-way battles show both primary and third-party factions.</i>",
+      "section": "UI / Contract Intel",
+      "type": "bool",
+      "default": true,
+      "applyMode": "live",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.ContractIntel.ShowTargetFaction"
+    },
+    {
+      "key": "UI.ContractIntel.ShowComStarVariant",
+      "label": "Show ComStar Variant",
+      "tooltip": "Display variant information for ComStar missions in the contract description panel.",
+      "section": "UI / Contract Intel",
+      "type": "bool",
+      "default": true,
+      "applyMode": "live",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.ContractIntel.ShowComStarVariant"
+    },
+    {
+      "key": "UI.MechTooltips.UsePastelColors",
+      "label": "Use Pastel Colors",
+      "tooltip": "Use pastel colors for tooltips instead of BEX's default colors.",
+      "section": "UI / Mech Tooltips",
+      "type": "bool",
+      "default": true,
+      "applyMode": "live",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.MechTooltips.UsePastelColors"
+    }
+  ]
+}

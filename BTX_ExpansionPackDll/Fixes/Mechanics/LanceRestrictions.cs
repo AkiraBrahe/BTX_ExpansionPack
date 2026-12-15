@@ -96,14 +96,15 @@ namespace BTX_ExpansionPack.Fixes.Mechanics
         [HarmonyPatch(typeof(LanceConfiguratorPanel), "ValidateLance")]
         public static class LanceConfiguratorPanel_ValidateLance_NoVehicleDuel
         {
-            [HarmonyPrepare]
-            public static bool Prepare() => !Main.Settings.Gameplay.AllowVehiclesInMechDuels;
-
             [HarmonyPrefix]
             [HarmonyBefore("io.mission.customunits")]
             public static void Prefix(ref bool __runOriginal, LanceConfiguratorPanel __instance, ref bool __result)
             {
-                if (__instance.activeContract != null && __instance.activeContract.IsDuelContract())
+                if (Main.Settings.Vehicle.AllowVehiclesInDuelContracts)
+                    return;
+
+                string contractID = __instance.activeContract?.Override?.ID ?? string.Empty;
+                if (contractID != string.Empty && contractID.IsDuelContract())
                 {
                     bool foundVehicle = false;
                     var deployedUnits = new List<MechDef>();

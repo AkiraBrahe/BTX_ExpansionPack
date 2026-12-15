@@ -17,7 +17,7 @@ namespace BTX_ExpansionPack.Features.Combat
         public static class WeaponDef_FromJSON
         {
             [HarmonyPrepare]
-            public static bool Prepare() => Main.Settings.Gameplay.GaussDealThroughArmorCrits;
+            public static bool Prepare() => Main.Settings.Gameplay.EnableThroughArmorCritsForGaussWeapons;
 
             [HarmonyPostfix]
             public static void Postfix(WeaponDef __instance)

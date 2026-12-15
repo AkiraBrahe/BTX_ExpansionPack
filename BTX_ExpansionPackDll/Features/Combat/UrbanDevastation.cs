@@ -13,12 +13,11 @@ namespace BTX_ExpansionPack.Features.Combat
         [HarmonyPatch(typeof(TurnDirector), "OnInitializeContractComplete")]
         public static class TurnDirector_OnInitializeContractComplete
         {
-            [HarmonyPrepare]
-            public static bool Prepare() => Main.Settings.Performance.DestroyBuildingsInUrbanBattles;
-
             [HarmonyPostfix]
             public static void Postfix(TurnDirector __instance)
             {
+                if (!Main.Settings.Performance.PreDestroyBuildingsOnUrbanMaps) return;
+
                 var combat = __instance.Combat;
                 var activeContract = combat?.ActiveContract;
 
