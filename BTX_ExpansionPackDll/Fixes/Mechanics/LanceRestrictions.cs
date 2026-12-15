@@ -2,7 +2,9 @@ using BattleTech;
 using BattleTech.UI;
 using CustomUnits;
 using Localize;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace BTX_ExpansionPack.Fixes.Mechanics
 {
@@ -12,10 +14,10 @@ namespace BTX_ExpansionPack.Fixes.Mechanics
         /// Prevents units with biome restrictions from being deployed in that biome.
         /// </summary>
         [HarmonyPatch(typeof(LanceConfiguratorPanel), "OnConfirmClicked")]
-        public static class LanceConfiguratorPanel_OnConfirmClicked_NoBiome
+        public static class LanceConfiguratorPanel_OnConfirmClicked
         {
             [HarmonyPrefix]
-            [HarmonyBefore("io.mission.customunits")]
+            [HarmonyPriority(Priority.First)]
             public static bool Prefix(ref bool __runOriginal, LanceConfiguratorPanel __instance)
             {
                 if ((__instance?.sim) == null || __instance.activeContract == null)
@@ -94,10 +96,10 @@ namespace BTX_ExpansionPack.Fixes.Mechanics
         /// Prevents vehicles from being deployed in Duel contracts.
         /// </summary>
         [HarmonyPatch(typeof(LanceConfiguratorPanel), "ValidateLance")]
-        public static class LanceConfiguratorPanel_ValidateLance_NoVehicleDuel
+        public static class LanceConfiguratorPanel_ValidateLance
         {
             [HarmonyPrefix]
-            [HarmonyBefore("io.mission.customunits")]
+            [HarmonyPriority(Priority.First)]
             public static void Prefix(ref bool __runOriginal, LanceConfiguratorPanel __instance, ref bool __result)
             {
                 if (Main.Settings.Vehicle.AllowVehiclesInDuelContracts)
@@ -114,13 +116,11 @@ namespace BTX_ExpansionPack.Fixes.Mechanics
                     {
                         foreach (var slot in loadoutSlots)
                         {
-                            if (slot?.SelectedMech?.MechDef is MechDef mechDef)
+                            var mechDef = slot?.SelectedMech?.MechDef;
+                            if (mechDef?.IsVehicle() == true)
                             {
                                 deployedUnits.Add(mechDef);
-                                if (mechDef.MechTags.Contains("unit_vehicle"))
-                                {
-                                    foundVehicle = true;
-                                }
+                                foundVehicle = true;
                             }
                         }
                     }
@@ -138,8 +138,14 @@ namespace BTX_ExpansionPack.Fixes.Mechanics
             }
         }
 
-        private static bool IsDuelContract(this Contract contract) =>
-            contract.Override.ID.StartsWith("SoloDuel") ||
-            contract.Override.ID.StartsWith("DuoDuel");
+        private static bool IsDuelContract(this string contractID) =>
+            DuelContractIDs.Any(id => contractID.StartsWith(id, StringComparison.Ordinal));
+
+        private static readonly string[] DuelContractIDs =
+        [
+            "SoloDuel",
+            "DuoDuel",
+            "BattleRoyale"
+        ];
     }
 }

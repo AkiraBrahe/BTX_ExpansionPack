@@ -98,9 +98,7 @@ namespace BTX_ExpansionPack.Features.Vehicles
             }
         }
 
-        private static bool HasCASE(VehicleDef vehicleDef) =>
-            vehicleDef.VehicleTags.Contains("unit_clan") ||
-            vehicleDef.VehicleTags.Contains("unit_vehicle_case");
+        private static bool HasCASE(VehicleDef vehicleDef) => vehicleDef.VehicleTags.Contains("unit_clan") || vehicleDef.VehicleTags.Contains("unit_CASE");
 
         private static void ApplyCASEProtection(FakeVehicleMech vehicle, string componentName, WeaponHitInfo hitInfo, bool applyDamage)
         {

@@ -55,7 +55,6 @@ namespace BTX_ExpansionPack.Fixes.Mechanics
                         firingArc = Mathf.Max(firingArc, settings.CloseRangeFiringArc);
                 }
 
-
                 float currentAngle = Mathf.Abs(Mathf.DeltaAngle(
                     PathingUtil.GetAngle(attackRotation * Vector3.forward),
                     PathingUtil.GetAngle(targetPosition - attackPosition)));
@@ -73,7 +72,7 @@ namespace BTX_ExpansionPack.Fixes.Mechanics
         {
             [HarmonyPrefix]
             [HarmonyPriority(Priority.First)]
-            public static bool Prefix(ref bool __runOriginal, Vehicle __instance, ICombatant targetUnit, Vector3 attackPosition, Quaternion attackRotation, Vector3 targetPosition, ref bool __result)
+            public static bool Prefix(ref bool __runOriginal, Vehicle __instance, Vector3 attackPosition, Quaternion attackRotation, Vector3 targetPosition, ref bool __result)
             {
                 float firingArc = __instance.FiringArc();
                 if (firingArc <= 0f)
