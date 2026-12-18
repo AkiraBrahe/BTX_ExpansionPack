@@ -5,7 +5,7 @@
 
   "Description": "Adds hundreds of new mechs and vehicles up until the late 3060s, alongside various new features.",
   "Author": "Kierk",
-  "Website": "https://github.com/AkiraBrahe/BTX_ExpansionPack",
+  "Website": "https://github.com/Kierkes/BTX_ExpansionPack",
 
   "ConflictsWith": [ "BTX_PlayableVehicles_Assembly" ],
   "DependsOn": [ "BTX_CAC_Compatibility" ],

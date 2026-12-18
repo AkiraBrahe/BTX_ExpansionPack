@@ -14,7 +14,7 @@ An expansion for **BattleTech Extended (BEX)** featuring hundreds of new 'Mechs 
 ## Installation
 
 1. Install the latest versions of [BattleTech Extended Tactics](https://discourse.modsinexile.com/t/battletech-extended-tactics/1859) and [CAC-C](https://github.com/mcb5637/BTX_CAC_Compatibility/releases/latest).
-2. Download the most recent version of the [Expansion Pack](https://github.com/AkiraBrahe/BTX_ExpansionPack/releases/latest).
+2. Download the most recent version of the [Expansion Pack](https://github.com/Kierkes/BTX_ExpansionPack/releases/latest).
 3. Remove the `.modtek` folder if present to force Modtek to rebuild the cache.
 4. Unpack the mod folders into your Mods directory, overwriting all files when prompted.
 
